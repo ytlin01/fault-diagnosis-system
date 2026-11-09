@@ -1,6 +1,7 @@
 # C1STN Route A — first-release scope
 
-Status: scope draft for owner review; release readiness is open.
+Status: owner-accepted (Alice Lin, 2026-10-29, recorded in session); release
+readiness is open.
 Owner and final release authority: Alice Lin. Earlier A/N handoff assignments in
 the inherited documents are historical for this personal repository.
 
@@ -131,8 +132,9 @@ deployment validation. The owning task notes decide implementation state.
 ## Scope closure and next work
 
 The product boundary and release-1 source selection reflect the owner's
-decisions. The owner still needs to accept the proposed release criteria in
-this document before milestone 1 is marked complete. Exact raw input
+decisions. The owner accepted the proposed release scope and criteria on
+2026-10-29 (recorded in session); the milestone-1 scope-acceptance gate is
+closed. Exact raw input
 fingerprints, accepted candidate versions, quantitative thresholds,
 independent review, and deployment evidence are delivery gates, not claims of
 completion here. Once scope is accepted, start with Task 017's retained-salt
