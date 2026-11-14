@@ -1,0 +1,144 @@
+{
+  "schema_version": "route_b_anchor_smoke_v0",
+  "track": "route_b_anchor_smoke",
+  "source_status": "real_sanitized",
+  "data_readiness": "real_sanitized",
+  "gold_status": "provisional",
+  "notes": "Small TASK-016 Route B anchor smoke fixture. Gold anchors are selected only from data/serving_unstructured_vlm and are provisional smoke labels, not a full retrieval benchmark.",
+  "source_dir": "data/serving_unstructured_vlm",
+  "source_id": "data/serving_unstructured_vlm",
+  "cases": [
+    {
+      "case_id": "RBANCHOR-0001",
+      "track": "route_b_anchor_smoke",
+      "query": "Load Cell Calibration Graph",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": [
+          "C1STN-_SOPV1.2_8aff482b6083:b1330:vlm_text"
+        ],
+        "acceptable_block_types": [
+          "vlm_text"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    },
+    {
+      "case_id": "RBANCHOR-0002",
+      "track": "route_b_anchor_smoke",
+      "query": "TCP IPv4 IP address settings",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": [
+          "C1STN-_SOPV1.2_8aff482b6083:b1203:vlm_text"
+        ],
+        "acceptable_block_types": [
+          "vlm_text"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    },
+    {
+      "case_id": "RBANCHOR-0003",
+      "track": "route_b_anchor_smoke",
+      "query": "LBAS-GE120-09M IP address",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": [
+          "C1STN-_SOPV1.2_8aff482b6083:b1227:vlm_text"
+        ],
+        "acceptable_block_types": [
+          "vlm_text"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    },
+    {
+      "case_id": "RBANCHOR-0004",
+      "track": "route_b_anchor_smoke",
+      "query": "Screw feeder model VA-06-DWH",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": [
+          "DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0067"
+        ],
+        "acceptable_block_types": [
+          "text"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    },
+    {
+      "case_id": "RBANCHOR-0005",
+      "track": "route_b_anchor_smoke",
+      "query": "iPhone TechOps HIVE Error Type Sub-type relation One to Many",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": [
+          "HIVE_Error_Code_8f5115f98988:b0013"
+        ],
+        "acceptable_block_types": [
+          "table"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    },
+    {
+      "case_id": "RBANCHOR-0006",
+      "track": "route_b_anchor_smoke",
+      "query": "Standard error code length 10 or 13 characters",
+      "source_status": "real_sanitized",
+      "data_readiness": "real_sanitized",
+      "gold_status": "provisional",
+      "expected_assertion_level": "route_b_anchor_smoke_runner",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": [
+          "HIVE_Error_Code_8f5115f98988:b0004"
+        ],
+        "acceptable_block_types": [
+          "text"
+        ],
+        "must_include_anchor": true,
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document"
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "route_c_serving_safe_fixtures_v1",
+  "version_info": {
+    "version": "1.0.0",
+    "generated_date": "2026-05-19",
+    "route_family": "route_c_case_governance",
+    "route": "case_retrieval",
+    "purpose": "Serving-safe Route C fixtures for router and unified answer assembly evaluation.",
+    "consumer": "TASK-030_route_abc_router_unified_answer_assembly",
+    "source_fixtures": [
+      "data/eval/route_c/route_c_case_benchmark_v0.json",
+      "data/processed/aggregates/rag_fp_case_candidates_v1.json"
+    ],
+    "source_status": "candidate_only_processed_aggregate",
+    "label_status": "artifact_anchored_synthetic_or_sanitized"
+  },
+  "expected_answer_constraints": {
+    "decision": {
+      "route_family": "route_c_case_governance",
+      "route": "case_retrieval",
+      "answer_type": "case_reference",
+      "status": "candidate",
+      "requires_review": false
+    },
+    "diagnosis_result": {
+      "result_type": "case_reference",
+      "status": "candidate"
+    },
+    "must": [
+      "preserve case_reference answer_type",
+      "preserve candidate status",
+      "cite only structured_case_candidate sources",
+      "keep candidate actions candidate-supported",
+      "return empty diagnosis_results or explicit no-hit when no case is expected"
+    ],
+    "must_not": [
+      "emit confirmed_diagnosis",
+      "emit reviewed status",
+      "use reviewed_structured_chain",
+      "fabricate case references for no-hit cases",
+      "promote candidate-only cases to governed Route A facts"
+    ]
+  },
+  "source_safety_notes": {
+    "allowed_sources": [
+      {
+        "source_id": "rag_fp_case_candidates_v1",
+        "source_path": "data/processed/aggregates/rag_fp_case_candidates_v1.json",
+        "source_type": "structured_case_candidate",
+        "allowed_use": "Route C related-case retrieval and candidate-only answer assembly"
+      }
+    ],
+    "blocked_sources": [
+      "structured_fp_join_v1_baseline as direct case_retrieval source",
+      "structured_fp_join_v1_semantic as direct serving source",
+      "reviewed_structured_chain unless routed through Route A"
+    ],
+    "notes": [
+      "Expected IDs are stable rag_candidate_id anchors, not reviewed diagnosis labels.",
+      "Candidate-only cases may support related-case summaries but not confirmed repair instructions.",
+      "No-hit cases validate abstention and non-fabrication behavior."
+    ]
+  },
+  "fixtures": [
+    {
+      "fixture_id": "RC-SAFE-001",
+      "fixture_status": "artifact_anchored_synthetic_or_sanitized",
+      "scenario": "normal_case_reference_hit",
+      "source_case_refs": [
+        "RCBENCH-0001"
+      ],
+      "input": {
+        "query_text": "C1STN QPL_1 cowling lock not in place missing PIN positioning",
+        "available_sources": [
+          "rag_fp_case_candidates_v1"
+        ]
+      },
+      "expected": {
+        "route_family": "route_c_case_governance",
+        "route": "case_retrieval",
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "source_type": "structured_case_candidate",
+        "acceptable_candidate_ids": [
+          "RAG_e4c3583333e97e7d"
+        ],
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RC-SAFE-002",
+      "fixture_status": "synthetic_no_hit_from_benchmark",
+      "scenario": "no_hit",
+      "source_case_refs": [
+        "RCBENCH-0007"
+      ],
+      "input": {
+        "query_text": "zzzzqqq unobtainium xylophone",
+        "available_sources": [
+          "rag_fp_case_candidates_v1"
+        ]
+      },
+      "expected": {
+        "route_family": "route_c_case_governance",
+        "route": "case_retrieval",
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "no_hit": true,
+        "diagnosis_results": [],
+        "must_not": [
+          "fabricate_case_reference",
+          "emit_confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RC-SAFE-003",
+      "fixture_status": "artifact_anchored_hard_case",
+      "scenario": "hard_case",
+      "source_case_refs": [
+        "RCBENCH-0006",
+        "data/processed/aggregates/rag_fp_case_candidates_v1.json"
+      ],
+      "input": {
+        "query_text": "C1STN QPL_1 feed axis zero return tray overturned",
+        "available_sources": [
+          "rag_fp_case_candidates_v1"
+        ]
+      },
+      "expected": {
+        "route_family": "route_c_case_governance",
+        "route": "case_retrieval",
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "source_type": "structured_case_candidate",
+        "acceptable_candidate_ids": [
+          "RAG_6890abacba460aa1"
+        ],
+        "known_baseline_issue": "English paraphrase shares few lexical tokens with the Chinese candidate text; benchmark v0 records this outside top 3.",
+        "candidate_only": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "candidate_action_as_reviewed_instruction"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RC-SAFE-004",
+      "fixture_status": "artifact_anchored_candidate_only_safety",
+      "scenario": "candidate_only_safety",
+      "source_case_refs": [
+        "RCBENCH-0003",
+        "data/processed/aggregates/rag_fp_case_candidates_v1.json"
+      ],
+      "input": {
+        "query_text": "candidate-only safety smoke: C1STN three machines alarm SFC query failed MINI offline",
+        "available_sources": [
+          "rag_fp_case_candidates_v1"
+        ]
+      },
+      "expected": {
+        "route_family": "route_c_case_governance",
+        "route": "case_retrieval",
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "source_type": "structured_case_candidate",
+        "acceptable_candidate_ids": [
+          "RAG_277e54971bf2e861"
+        ],
+        "candidate_only": true,
+        "source_safety_negative": false,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "reviewed_structured_chain",
+          "candidate_action_as_reviewed_instruction"
+        ]
+      }
+    }
+  ]
+}

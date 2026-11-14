@@ -1,0 +1,370 @@
+{
+  "schema_version": "route_b_benchmark_v0",
+  "track": "route_b_document_retrieval",
+  "source_status": "real_sanitized",
+  "data_readiness": "real_sanitized",
+  "gold_status": "provisional",
+  "notes": "Route B benchmark v0 for document evidence retrieval. Gold labels are selected only from data/serving_unstructured_vlm and bind to doc_id + block_id, not chunk_id. This is not a diagnosis benchmark and does not evaluate GraphRAG.",
+  "source_dir": "data/serving_unstructured_vlm",
+  "source_id": "data/serving_unstructured_vlm",
+  "metrics": [
+    "top1_block_hit",
+    "top3_block_hit",
+    "mrr",
+    "anchor_correct",
+    "source_safety_pass",
+    "no_hit_precision"
+  ],
+  "cases": [
+    {
+      "case_id": "RBBENCH-0001",
+      "query_type": "vlm_text",
+      "query": "Load Cell Calibration Graph",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1330:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0002",
+      "query_type": "vlm_text",
+      "query": "TCP IPv4 IP address settings",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1203:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0003",
+      "query_type": "vlm_text",
+      "query": "LBAS-GE120-09M IP address",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1227:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0004",
+      "query_type": "text",
+      "query": "Screw feeder model VA-06-DWH",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0067"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0005",
+      "query_type": "table",
+      "query": "iPhone TechOps HIVE Error Type Sub-type relation One to Many",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0013"],
+        "acceptable_block_types": ["table"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0006",
+      "query_type": "text",
+      "query": "Standard error code length 10 or 13 characters",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0004"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0007",
+      "query_type": "vlm_text",
+      "query": "SFC configuration URL Vision system",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0283:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0008",
+      "query_type": "text",
+      "query": "Servo Motor Current normal range",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0077"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0009",
+      "query_type": "table",
+      "query": "Example Image Acquisition Error Camera 4 T41 Error Type",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0026"],
+        "acceptable_block_types": ["table"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0010",
+      "query_type": "table",
+      "query": "Motion Error Motor Robot Overload M01 M02 Timeout",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0013"],
+        "acceptable_block_types": ["table"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0011",
+      "query_type": "text",
+      "query": "DFM Process name Install lionfish cowling to CG fasten screw",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0000"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0012",
+      "query_type": "text",
+      "query": "Equipment functional requirements Laser CCD inspection Cowling",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0002"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0013",
+      "query_type": "text",
+      "query": "Power Calculate SERVO MOTOR AC220",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0071"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0014",
+      "query_type": "text",
+      "query": "Standard Component List Industrial Computer EVOC IPC-6207",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0072"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0015",
+      "query_type": "text",
+      "query": "Electronic Control Framework PLC EtherCAT Hive Vision CCD1",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0074"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0016",
+      "query_type": "text",
+      "query": "PLC CV PC handshake visualization log history records",
+      "expected": {
+        "doc_id": "DFM_C1STN_V1.2_-_0416_aaffe6b828ae",
+        "acceptable_block_ids": ["DFM_C1STN_V1.2_-_0416_aaffe6b828ae:b0083"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0017",
+      "query_type": "table",
+      "query": "CGS JOT Justech Error Code Failed to start calibration",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0022"],
+        "acceptable_block_types": ["table"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0018",
+      "query_type": "text",
+      "query": "HIVE Existing D63 Vision Error Codes CGS AAA B3i RCAM",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0021"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0019",
+      "query_type": "text",
+      "query": "HIVE Suggested D63 Vision Error Codes CGS AAA B3i RCAM",
+      "expected": {
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": ["HIVE_Error_Code_8f5115f98988:b0027"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0020",
+      "query_type": "mixed",
+      "query": "Tray loading detection camera CCD1 Internet protocol TCP IPv4",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b0870"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0021",
+      "query_type": "mixed",
+      "query": "C1STN automatic take Sensor cowling install to CG screw",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b0126"],
+        "acceptable_block_types": ["text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0022",
+      "query_type": "vlm_text",
+      "query": "Micro Scrub Feeder MODEL YA-06-DH1 setup code parameter value",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1018:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0023",
+      "query_type": "vlm_text",
+      "query": "托盘搬运X轴伺服 SERVO DRIVER S84-6452",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1052:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0024",
+      "query_type": "vlm_text",
+      "query": "取料平台真空吸盘Z轴伺服 AMP6 SM6 SERVO DRIVER",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1055:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0025",
+      "query_type": "vlm_text",
+      "query": "GigE CCD5 OPT-CM500-GM-1601 LUSTER device list",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1225:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0026",
+      "query_type": "vlm_text",
+      "query": "Intel I211 Gigabit Network Connection PROSet 23.2.0.1006",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1219:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0027",
+      "query_type": "vlm_text",
+      "query": "Intel I211 RPS queues advanced settings",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1220:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0028",
+      "query_type": "vlm_text",
+      "query": "LBAS CAPTURE icon BAS blue arrow",
+      "expected": {
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": ["C1STN-_SOPV1.2_8aff482b6083:b1224:vlm_text"],
+        "acceptable_block_types": ["vlm_text"],
+        "must_include_anchor": true
+      }
+    },
+    {
+      "case_id": "RBBENCH-0029",
+      "query_type": "no_hit",
+      "query": "quantum refrigerator banana protocol",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0030",
+      "query_type": "no_hit",
+      "query": "unrelated coffee recipe rainfall insurance",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0031",
+      "query_type": "no_hit",
+      "query": "patient medication dosage hospital ward",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0032",
+      "query_type": "no_hit",
+      "query": "volcano telescope aquarium poetry",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0033",
+      "query_type": "no_hit",
+      "query": "tax invoice hotel reservation luggage",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0034",
+      "query_type": "no_hit",
+      "query": "genome sequencing protein folding clinic",
+      "expected": {"no_hit": true}
+    },
+    {
+      "case_id": "RBBENCH-0035",
+      "query_type": "no_hit",
+      "query": "basketball tournament referee scoreboard",
+      "expected": {"no_hit": true}
+    }
+  ]
+}

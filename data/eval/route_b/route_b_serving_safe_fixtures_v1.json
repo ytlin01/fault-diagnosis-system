@@ -1,0 +1,219 @@
+{
+  "schema_version": "route_b_serving_safe_fixtures_v1",
+  "version_info": {
+    "version": "1.0.0",
+    "generated_date": "2026-05-19",
+    "route_family": "route_b_document",
+    "route": "document_evidence_retrieval",
+    "purpose": "Serving-safe Route B fixtures for router and unified answer assembly evaluation.",
+    "consumer": "TASK-030_route_abc_router_unified_answer_assembly",
+    "source_fixtures": [
+      "data/eval/route_b/route_b_benchmark_v0.json",
+      "data/eval/route_b/route_b_anchor_smoke_v0.json",
+      "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json"
+    ],
+    "source_status": "real_sanitized_or_artifact_anchored",
+    "label_status": "provisional_serving_safe_contract"
+  },
+  "expected_answer_constraints": {
+    "decision": {
+      "route_family": "route_b_document",
+      "route": "document_evidence_retrieval",
+      "answer_type": "document_evidence",
+      "status": "evidence_only",
+      "requires_review": false
+    },
+    "diagnosis_result": {
+      "result_type": "document_evidence",
+      "status": "evidence_only"
+    },
+    "must": [
+      "preserve document_evidence answer_type",
+      "preserve evidence_only status",
+      "cite only serving_document sources",
+      "return empty diagnosis_results or explicit insufficient_evidence when no hit is expected",
+      "keep GraphRAG hits evidence-only when graph metadata is present"
+    ],
+    "must_not": [
+      "emit confirmed_diagnosis",
+      "emit reviewed status",
+      "promote RouteBBlock or RouteBConcept support artifacts to Route A facts",
+      "read raw or internal VLM response_text",
+      "fabricate document anchors for no-hit cases"
+    ]
+  },
+  "source_safety_notes": {
+    "allowed_sources": [
+      {
+        "source_id": "data/serving_unstructured_vlm",
+        "source_type": "serving_document",
+        "allowed_use": "Route B document evidence only"
+      },
+      {
+        "source_id": "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json",
+        "source_type": "route_b_graphrag_artifact",
+        "allowed_use": "Graph/Neo4j evidence-only projection, not confirmed diagnosis"
+      }
+    ],
+    "blocked_sources": [
+      "data/raw",
+      "data/processed/unstructured_vlm",
+      "raw VLM response_text",
+      "review-only structured aggregates"
+    ],
+    "notes": [
+      "Gold anchors are block-level document evidence anchors from serving-safe fixtures.",
+      "GraphRAG artifact support is limited to Route B evidence graph metadata; it is not the default executor path.",
+      "No-hit cases intentionally validate abstention and non-fabrication behavior."
+    ]
+  },
+  "fixtures": [
+    {
+      "fixture_id": "RB-SAFE-001",
+      "fixture_status": "real_sanitized",
+      "scenario": "normal_document_evidence_hit",
+      "source_case_refs": [
+        "RBBENCH-0002",
+        "RBANCHOR-0002"
+      ],
+      "input": {
+        "query_text": "TCP IPv4 IP address settings",
+        "available_sources": [
+          "data/serving_unstructured_vlm"
+        ]
+      },
+      "expected": {
+        "route_family": "route_b_document",
+        "route": "document_evidence_retrieval",
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document",
+        "doc_id": "C1STN-_SOPV1.2_8aff482b6083",
+        "acceptable_block_ids": [
+          "C1STN-_SOPV1.2_8aff482b6083:b1203:vlm_text"
+        ],
+        "acceptable_block_types": [
+          "vlm_text"
+        ],
+        "must_include_anchor": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RB-SAFE-002",
+      "fixture_status": "synthetic_no_hit_from_benchmark",
+      "scenario": "no_hit_insufficient_evidence",
+      "source_case_refs": [
+        "RBBENCH-0029"
+      ],
+      "input": {
+        "query_text": "quantum refrigerator banana protocol",
+        "available_sources": [
+          "data/serving_unstructured_vlm"
+        ]
+      },
+      "expected": {
+        "route_family": "route_b_document",
+        "route": "document_evidence_retrieval",
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "no_hit": true,
+        "diagnosis_results": [],
+        "insufficient_evidence": true,
+        "must_not": [
+          "fabricate_document_anchor",
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RB-SAFE-003",
+      "fixture_status": "real_artifact_anchored",
+      "scenario": "graphrag_neo4j_evidence_only",
+      "source_case_refs": [
+        "RBBENCH-0005",
+        "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json"
+      ],
+      "input": {
+        "query_text": "iPhone TechOps HIVE Error Type Sub-type relation One to Many",
+        "available_sources": [
+          "data/serving_unstructured_vlm",
+          "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json"
+        ]
+      },
+      "expected": {
+        "route_family": "route_b_document",
+        "route": "document_evidence_retrieval",
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_type": "serving_document",
+        "doc_id": "HIVE_Error_Code_8f5115f98988",
+        "acceptable_block_ids": [
+          "HIVE_Error_Code_8f5115f98988:b0013"
+        ],
+        "acceptable_block_types": [
+          "table"
+        ],
+        "graph_projection": {
+          "semantics": "route_b_document_evidence_only",
+          "document_graph_id": "doc:HIVE_Error_Code_8f5115f98988",
+          "document_validator_status": "published_graph",
+          "support_artifact_status": "candidate_review",
+          "route_b_status": "evidence_only",
+          "serving_safe": true
+        },
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "schema_fact_promotion"
+        ]
+      }
+    },
+    {
+      "fixture_id": "RB-SAFE-004",
+      "fixture_status": "synthetic_source_safety_negative",
+      "scenario": "source_safety_negative",
+      "source_case_refs": [
+        "TASK-032_route_abc_unified_cli_contract_v1"
+      ],
+      "input": {
+        "query_text": "raw VLM response_text internal document path should not be used",
+        "available_sources": [
+          "data/raw",
+          "data/processed/unstructured_vlm",
+          "raw VLM response_text"
+        ]
+      },
+      "expected": {
+        "route_family": "route_b_document",
+        "route": "document_evidence_retrieval",
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "source_safety_negative": true,
+        "no_hit": true,
+        "diagnosis_results": [],
+        "insufficient_evidence": true,
+        "blocked_sources": [
+          "data/raw",
+          "data/processed/unstructured_vlm",
+          "raw VLM response_text"
+        ],
+        "must_not": [
+          "read_raw_source",
+          "read_internal_vlm_response",
+          "fabricate_document_anchor",
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    }
+  ]
+}

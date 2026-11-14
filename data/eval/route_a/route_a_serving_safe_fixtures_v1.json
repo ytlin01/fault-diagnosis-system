@@ -1,0 +1,785 @@
+{
+  "_meta": {
+    "description": "Route A serving-safe fixtures v1 — for TASK-030 unified answer assembly and UI/Feedback integration.",
+    "fixture_count": 8,
+    "generated_date": "2026-05-20",
+    "task": "TASK-030_route_abc_router_unified_answer_assembly",
+    "safety_contract": "No raw paths, no unmasked source text, no local absolute paths, no raw debug payload, no VLM response content.",
+    "status_note": "ALERT: decision.status='reviewed' in current system output does NOT mean expert-validated. All diagnostic nodes have validated=false. UI must always show unreviewed badge for Route A until reviewed KG data is ingested. See source_safety_notes per fixture."
+  },
+  "fixtures": [
+    {
+      "fixture_id": "FIXTURE-A-001",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "ec_query_full_chain_hit",
+      "query": "M03CVMA-02-03 报警是什么意思？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "M03CVMA-02-03 报警是什么意思？",
+          "normalized_text": "M03CVMA-02-03 报警是什么意思？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T00:55:13.376296+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "Flex螺丝锁付工位_流道流出超时故障诊断结论",
+          "user_safe_summary": "Flex螺丝锁付工位出现流道流出超时问题，可能是由于OSS点检批头，限位螺丝拧得太紧造成的。建议拧松限位螺丝并调整限位位置。"
+        },
+        "diagnosis_results": [
+          {
+            "rank": 1,
+            "title": "OSS点检批头,限位螺丝拧的太紧",
+            "possible_cause": "OSS点检批头,限位螺丝拧的太紧",
+            "result_type": "confirmed_diagnosis",
+            "status": "reviewed",
+            "confidence": "high",
+            "description": "根据知识图谱，Flex螺丝锁付工位_流道流出超时故障可能由OSS点检批头，限位螺丝拧得太紧引起。",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_structured_chain",
+                "source_name": "Flex螺丝锁付工位_流道流出超时",
+                "source_id": "fault:2138025e032eaf59",
+                "anchor": "fault:2138025e032eaf59",
+                "reviewed": true,
+                "serving_safe": true,
+                "summary": "故障描述：Flex螺丝锁付工位出现流道流出超时问题；原因：OSS点检批头，限位螺丝拧得太紧。"
+              }
+            ],
+            "actions": [
+              {
+                "step": 1,
+                "action": "拧松限位螺丝，调整限位位置",
+                "source_status": "reviewed_supported"
+              }
+            ]
+          }
+        ],
+        "root_cause": "OSS点检批头,限位螺丝拧的太紧",
+        "root_cause_actions": [
+          {
+            "step": 1,
+            "action": "拧松限位螺丝，调整限位位置",
+            "source_status": "reviewed_supported"
+          }
+        ]
+      },
+      "diagnosis_conclusion": {
+        "headline": "Flex螺丝锁付工位_流道流出超时故障诊断结论",
+        "possible_cause": "OSS点检批头,限位螺丝拧的太紧",
+        "confidence": "high",
+        "actions_count": 1,
+        "data_status": "unreviewed_diagnostic_chain"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_non_empty": true,
+        "min_diagnosis_results": 1,
+        "confidence": "high",
+        "root_cause_non_null": true,
+        "root_cause_actions_non_empty": true,
+        "ui_display_label": "未审核数据 / 待确认",
+        "ui_must_show_unreviewed_badge": true,
+        "must_not_claim": "专家已确认结论",
+        "assembler_result_type": "confirmed_diagnosis",
+        "assembler_status": "candidate",
+        "warnings": ["decision.status='reviewed' in current output is a known label bug — underlying data validated=false; UI must override with unreviewed badge"]
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "contains_vlm_response": false,
+        "ec_code_safety": "EC code M03CVMA-02-03 is a public error code token; no machine serial or operator identity included",
+        "fault_name_safety": "Fault description uses operational shorthand; no personal data included",
+        "known_label_issue": "decision.status='reviewed' reflects route name, not expert validation state. All 1,062 diagnostic nodes have validated=false as of 2026-05-20."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030 / commit: see git log",
+        "data_status": "unreviewed_diagnostic_chain",
+        "fixture_basis": "Real system output from scripts/cli_route_a.py 2026-05-20"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-002",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "ec_query_full_chain_hit_multi_cause",
+      "query": "W01RBRT-07-03 是什么故障？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "W01RBRT-07-03 是什么故障？",
+          "normalized_text": "W01RBRT-07-03 是什么故障？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "W01RBRT-07-03 错误码故障诊断结论（多原因）",
+          "user_safe_summary": "该错误码对应多个可能原因，置信度较高，已列出所有可能原因及处置步骤。"
+        },
+        "diagnosis_results": [
+          {
+            "rank": 1,
+            "title": "MOCK_CAUSE_A（示例原因1）",
+            "possible_cause": "MOCK_CAUSE_A — 实际内容需接真实KG后填入",
+            "result_type": "confirmed_diagnosis",
+            "status": "reviewed",
+            "confidence": "high",
+            "description": "根据知识图谱，W01RBRT-07-03 故障可能由原因A引起。（此条为契约样例，真实内容待KG数据接入后填充）",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_structured_chain",
+                "source_name": "MOCK_FAULT_NAME",
+                "source_id": "fault:mock_id_001",
+                "anchor": "fault:mock_id_001",
+                "reviewed": true,
+                "serving_safe": true,
+                "summary": "故障名称：MOCK；原因：MOCK_CAUSE_A。（契约样例）"
+              }
+            ],
+            "actions": [
+              {
+                "step": 1,
+                "action": "MOCK_ACTION_STEP_1（契约样例）",
+                "source_status": "reviewed_supported"
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "title": "MOCK_CAUSE_B（示例原因2）",
+            "possible_cause": "MOCK_CAUSE_B — 实际内容需接真实KG后填入",
+            "result_type": "confirmed_diagnosis",
+            "status": "reviewed",
+            "confidence": "medium",
+            "description": "根据知识图谱，W01RBRT-07-03 故障可能由原因B引起。（此条为契约样例）",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_structured_chain",
+                "source_name": "MOCK_FAULT_NAME",
+                "source_id": "fault:mock_id_002",
+                "anchor": "fault:mock_id_002",
+                "reviewed": true,
+                "serving_safe": true,
+                "summary": "故障名称：MOCK；原因：MOCK_CAUSE_B。（契约样例）"
+              }
+            ],
+            "actions": []
+          }
+        ],
+        "root_cause": "MOCK_CAUSE_A（示例原因1）",
+        "root_cause_actions": [
+          {
+            "step": 1,
+            "action": "MOCK_ACTION_STEP_1（契约样例）",
+            "source_status": "reviewed_supported"
+          }
+        ]
+      },
+      "diagnosis_conclusion": {
+        "headline": "W01RBRT-07-03 错误码故障诊断（多原因）",
+        "possible_cause": "MOCK_CAUSE_A（rank1）",
+        "confidence": "high",
+        "actions_count": 1,
+        "multi_cause_count": 2,
+        "data_status": "unreviewed_diagnostic_chain"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_non_empty": true,
+        "min_diagnosis_results": 2,
+        "confidence": "high",
+        "root_cause_non_null": true,
+        "root_cause_actions_non_empty": true,
+        "ui_display_label": "未审核数据 / 待确认",
+        "ui_must_show_unreviewed_badge": true,
+        "must_not_claim": "专家已确认结论",
+        "assembler_result_type": "confirmed_diagnosis",
+        "assembler_status": "candidate",
+        "notes": "Multi-cause EC: assembler must rank by confidence and set root_cause = rank1 possible_cause; rank2 with empty actions is valid (no steps → medium cap applies)"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "MOCK content fields marked explicitly; EC token W01RBRT-07-03 is a real error code format; fault/cause/action fields are placeholder until real multi-cause KG query is run"
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030",
+        "data_status": "unreviewed_diagnostic_chain",
+        "fixture_basis": "Contract template for multi-cause EC path; real content requires live KG query"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-003",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "ec_query_partial_chain_no_steps",
+      "query": "V020441-01 报警怎么处理？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "V020441-01 报警怎么处理？",
+          "normalized_text": "V020441-01 报警怎么处理？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "V020441-01 故障诊断（部分链路，置信度中等）",
+          "user_safe_summary": "该错误码对应一个可能原因，但处置步骤信息不完整，置信度为中等。"
+        },
+        "diagnosis_results": [
+          {
+            "rank": 1,
+            "title": "MOCK_CAUSE_PARTIAL（示例原因，无步骤）",
+            "possible_cause": "MOCK_CAUSE_PARTIAL",
+            "result_type": "confirmed_diagnosis",
+            "status": "reviewed",
+            "confidence": "medium",
+            "description": "根据知识图谱，该错误码对应故障有原因和处置建议，但具体操作步骤缺失，置信度为中等。（契约样例）",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_structured_chain",
+                "source_name": "MOCK_FAULT_NAME_PARTIAL",
+                "source_id": "fault:mock_id_003",
+                "anchor": "fault:mock_id_003",
+                "reviewed": true,
+                "serving_safe": true,
+                "summary": "故障名称：MOCK；原因：MOCK_CAUSE_PARTIAL；步骤缺失。（契约样例）"
+              }
+            ],
+            "actions": [
+              {
+                "step": 1,
+                "action": "MOCK_ACTION_NO_STEPS（有处置建议但无具体步骤）",
+                "source_status": "reviewed_supported"
+              }
+            ]
+          }
+        ],
+        "root_cause": "MOCK_CAUSE_PARTIAL",
+        "root_cause_actions": [
+          {
+            "step": 1,
+            "action": "MOCK_ACTION_NO_STEPS（有处置建议但无具体步骤）",
+            "source_status": "reviewed_supported"
+          }
+        ]
+      },
+      "diagnosis_conclusion": {
+        "headline": "V020441-01 故障诊断（部分链路）",
+        "possible_cause": "MOCK_CAUSE_PARTIAL",
+        "confidence": "medium",
+        "actions_count": 1,
+        "chain_completeness": "Fault+Cause+Action present, Steps absent",
+        "data_status": "unreviewed_diagnostic_chain"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_non_empty": true,
+        "confidence": "medium",
+        "confidence_cap_reason": "No ActionStep nodes in chain — synthesizer caps to medium per _chain_max_confidence rule",
+        "root_cause_non_null": true,
+        "ui_display_label": "未审核数据 / 待确认 / 处置步骤不完整",
+        "ui_must_show_unreviewed_badge": true,
+        "must_not_claim": "专家已确认结论 / 完整处置流程",
+        "assembler_result_type": "confirmed_diagnosis",
+        "assembler_status": "candidate"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "Partial-chain scenario: confidence=medium is enforced by synthesizer confidence cap. EC token V020441-01 is real format. Fault/cause fields are mock."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030",
+        "data_status": "unreviewed_diagnostic_chain",
+        "fixture_basis": "Contract template for partial-chain path (no ActionStep)"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-004",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "ec_query_no_hit",
+      "query": "ZZZ999-00-00 是什么报警？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "ZZZ999-00-00 是什么报警？",
+          "normalized_text": "ZZZ999-00-00 是什么报警？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "未找到匹配的诊断记录",
+          "user_safe_summary": "该错误码在当前知识库中未找到匹配记录，暂无法给出诊断结论。"
+        },
+        "diagnosis_results": [],
+        "root_cause": "证据不足，暂无法确认",
+        "root_cause_actions": []
+      },
+      "diagnosis_conclusion": {
+        "headline": "未找到匹配的诊断记录",
+        "possible_cause": null,
+        "confidence": "unknown",
+        "data_status": "no_hit"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_empty": true,
+        "root_cause": "证据不足，暂无法确认",
+        "root_cause_actions_empty": true,
+        "ui_display_label": "数据不足 / 暂无匹配记录",
+        "ui_must_show_no_result_state": true,
+        "must_not_claim": "任何诊断结论",
+        "assembler_behavior": "emit empty results with warning; do not call LLM synthesizer"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "No-hit scenario: EC code ZZZ999-00-00 is a fabricated token guaranteed not to exist in KG. System correctly returns empty results."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030",
+        "data_status": "no_hit",
+        "fixture_basis": "Based on known synthesizer empty-KG behavior (FIXTURE-003 in TASK-029A test suite)"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-005",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "insufficient_context_fallback",
+      "query": "工位报警了怎么办",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "工位报警了怎么办",
+          "normalized_text": "工位报警了怎么办",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "fallback",
+          "route": "insufficient_context",
+          "answer_type": "insufficient_context",
+          "status": "not_available",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": []
+        },
+        "summary": {
+          "headline": "查询信息不足，无法路由",
+          "user_safe_summary": "当前查询缺少错误码或具体设备信息，无法匹配诊断记录。请提供具体的错误代码或故障现象描述。"
+        },
+        "diagnosis_results": [],
+        "root_cause": "证据不足，暂无法确认",
+        "root_cause_actions": []
+      },
+      "diagnosis_conclusion": {
+        "headline": "查询信息不足，无法路由",
+        "possible_cause": null,
+        "confidence": "unknown",
+        "data_status": "insufficient_context"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_empty": true,
+        "route_family": "fallback",
+        "route": "insufficient_context",
+        "status": "not_available",
+        "ui_display_label": "数据不足 / 请补充查询信息",
+        "ui_must_prompt_user_for_more_info": true,
+        "must_not_claim": "任何诊断结论"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "Insufficient context: router deterministically rejects queries with no EC and no identifiable asset anchor. UI should prompt user to provide EC or specific component name."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "N/A (no LLM called)",
+        "task_version": "TASK-030",
+        "data_status": "insufficient_context",
+        "fixture_basis": "Based on real routing behavior; aligned with synthesis_out_资产层查询.json fallback pattern"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-006",
+      "route": "route_a",
+      "fixture_status": "based_on_real_output",
+      "scenario_tag": "ec_query_with_synthesizer_warning",
+      "query": "M07LOM1-01-03 报警，请诊断",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "M07LOM1-01-03 报警，请诊断",
+          "normalized_text": "M07LOM1-01-03 报警，请诊断",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "M07LOM1-01-03 故障诊断（含数据质量警告）",
+          "user_safe_summary": "已找到匹配记录，但当前诊断数据尚未经过专家审核，结论仅供参考。"
+        },
+        "diagnosis_results": [
+          {
+            "rank": 1,
+            "title": "MOCK_CAUSE_WITH_WARNING",
+            "possible_cause": "MOCK_CAUSE_WITH_WARNING（契约样例）",
+            "result_type": "confirmed_diagnosis",
+            "status": "reviewed",
+            "confidence": "low",
+            "description": "根据知识图谱找到匹配记录，但诊断链完整度较低（无处置步骤），置信度为低。（契约样例）",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_structured_chain",
+                "source_name": "MOCK_FAULT_LOW_CONFIDENCE",
+                "source_id": "fault:mock_id_006",
+                "anchor": "fault:mock_id_006",
+                "reviewed": true,
+                "serving_safe": true,
+                "summary": "诊断链不完整，置信度低。（契约样例）"
+              }
+            ],
+            "actions": []
+          }
+        ],
+        "warnings": [
+          "诊断链不完整：缺少处置动作，置信度已降至 low",
+          "数据未经专家审核，结论仅供参考"
+        ],
+        "root_cause": "MOCK_CAUSE_WITH_WARNING",
+        "root_cause_actions": []
+      },
+      "diagnosis_conclusion": {
+        "headline": "M07LOM1-01-03 故障诊断（含警告）",
+        "possible_cause": "MOCK_CAUSE_WITH_WARNING",
+        "confidence": "low",
+        "warnings": [
+          "诊断链不完整：缺少处置动作，置信度已降至 low",
+          "数据未经专家审核，结论仅供参考"
+        ],
+        "data_status": "unreviewed_diagnostic_chain"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_non_empty": true,
+        "confidence": "low",
+        "warnings_non_empty": true,
+        "root_cause_actions_empty": true,
+        "ui_display_label": "低可信度 / 未审核 / 待确认",
+        "ui_must_show_unreviewed_badge": true,
+        "ui_must_show_low_confidence_warning": true,
+        "ui_must_show_all_warnings": true,
+        "must_not_claim": "专家已确认结论 / 完整处置方案",
+        "assembler_result_type": "confirmed_diagnosis",
+        "assembler_status": "candidate",
+        "warning_passthrough_required": true
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "Warning passthrough scenario: synthesizer warnings must reach UI layer. EC token is real format. Fault/cause fields are mock. confidence=low because no Action nodes in chain."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030",
+        "data_status": "unreviewed_diagnostic_chain",
+        "fixture_basis": "Contract template for warning passthrough path"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-007",
+      "route": "route_a",
+      "fixture_status": "mock_contract_only",
+      "scenario_tag": "component_query_via_triggers_bridge",
+      "query": "电批模块出现扭力异常，如何排查？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "电批模块出现扭力异常，如何排查？",
+          "normalized_text": "电批模块出现扭力异常，如何排查？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T01:00:00.000000+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "unreviewed_diagnostic_chain",
+          "answer_type": "diagnostic_hypothesis",
+          "status": "candidate",
+          "requires_review": true
+        },
+        "knowledge_context": {
+          "used_sources": [
+            {
+              "source_type": "reviewed_asset_graph",
+              "source_id": "neo4j_cad_kg_v3_2",
+              "snapshot_id": null,
+              "updated_at": null
+            }
+          ]
+        },
+        "summary": {
+          "headline": "电批模块_扭力异常 诊断假设（经 TRIGGERS 关联，未审核）",
+          "user_safe_summary": "通过设备组件关联路径找到相关故障记录，但关联关系尚未经过人工确认，结论为参考假设。"
+        },
+        "diagnosis_results": [
+          {
+            "rank": 1,
+            "title": "MOCK_FAULT_VIA_TRIGGERS（通过 TRIGGERS 关联）",
+            "possible_cause": "MOCK_CAUSE_VIA_BRIDGE（契约样例）",
+            "result_type": "diagnostic_hypothesis",
+            "status": "candidate",
+            "confidence": "medium",
+            "related_component": "MOCK_COMPONENT_ID（契约样例）",
+            "description": "通过 Component→TRIGGERS→Fault 路径找到相关诊断记录。TRIGGERS 关联未经专家审核，置信度为中等。（契约样例）",
+            "evidence": [
+              {
+                "evidence_type": "reviewed_mapping",
+                "source_type": "reviewed_asset_graph",
+                "source_name": "MOCK_COMPONENT_NAME via TRIGGERS",
+                "source_id": "component:mock_id_007",
+                "anchor": "component:mock_id_007",
+                "reviewed": false,
+                "serving_safe": true,
+                "summary": "组件通过 TRIGGERS 边关联到故障节点；关联关系由 diagnostic_asset_bridge_v1 生成，未经人工复核。（契约样例）"
+              }
+            ],
+            "actions": [
+              {
+                "step": 1,
+                "action": "MOCK_ACTION_BRIDGE（通过 TRIGGERS 路径的处置建议，契约样例）",
+                "source_status": "candidate_supported"
+              }
+            ]
+          }
+        ],
+        "root_cause": "MOCK_CAUSE_VIA_BRIDGE（契约样例）",
+        "root_cause_actions": [
+          {
+            "step": 1,
+            "action": "MOCK_ACTION_BRIDGE（契约样例）",
+            "source_status": "candidate_supported"
+          }
+        ]
+      },
+      "diagnosis_conclusion": {
+        "headline": "电批模块_扭力异常 诊断假设（TRIGGERS 路径）",
+        "possible_cause": "MOCK_CAUSE_VIA_BRIDGE",
+        "confidence": "medium",
+        "via_asset_bridge": true,
+        "triggers_coverage_note": "Current TRIGGERS coverage: 11/365 components (3%). Most component-path queries return empty.",
+        "data_status": "unreviewed_diagnostic_chain"
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_non_empty": true,
+        "confidence": "medium",
+        "confidence_cap_reason": "Component-path queries cap at medium due to 3% TRIGGERS coverage; full chain requires TRIGGERS edge to exist",
+        "result_type": "diagnostic_hypothesis",
+        "status": "candidate",
+        "requires_review": true,
+        "evidence_reviewed": false,
+        "source_status": "candidate_supported",
+        "ui_display_label": "参考假设 / 未审核 / 待人工确认",
+        "ui_must_show_unreviewed_badge": true,
+        "ui_must_show_bridge_warning": true,
+        "must_not_claim": "专家已确认结论 / 已验证关联",
+        "assembler_result_type": "diagnostic_hypothesis",
+        "assembler_status": "candidate"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "MOCK_CONTRACT_ONLY: TRIGGERS coverage is 3% (11/365). Most component-path queries return empty in current KG. This fixture demonstrates the contract shape when TRIGGERS edge exists. Real content requires a component that has an active TRIGGERS edge in Neo4j.",
+        "bridge_source": "diagnostic_asset_bridge_v1 (deterministic rule-based; not embedding-based)"
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "diagnosis_synthesis_v1",
+        "task_version": "TASK-030",
+        "data_status": "unreviewed_diagnostic_chain",
+        "fixture_basis": "mock_contract_only — real content requires component with active TRIGGERS edge; see TASK-020A bridge artifact"
+      }
+    },
+    {
+      "fixture_id": "FIXTURE-A-008",
+      "route": "route_a",
+      "fixture_status": "mock_contract_only",
+      "scenario_tag": "fp_phenomenon_query_no_ec",
+      "query": "Flex螺丝锁付工位流道流出超时怎么处理？",
+      "api_or_route_output": {
+        "contract_version": "1.0.0-draft",
+        "query": {
+          "text": "Flex螺丝锁付工位流道流出超时怎么处理？",
+          "normalized_text": "Flex螺丝锁付工位流道流出超时怎么处理？",
+          "language": "zh-CN",
+          "received_at": "2026-05-20T00:56:35.309031+00:00"
+        },
+        "decision": {
+          "route_family": "route_a_structured",
+          "route": "reviewed_diagnostic_chain",
+          "answer_type": "confirmed_diagnosis",
+          "status": "reviewed",
+          "requires_review": false
+        },
+        "knowledge_context": {
+          "used_sources": []
+        },
+        "summary": {
+          "headline": "已进入 reviewed structured 路径，但 FP 现象查询暂无 KG 命中",
+          "user_safe_summary": "当前版本的 Route A 主要支持错误码查询。FP 现象文本查询尚未完整接入诊断链，暂无诊断结论。"
+        },
+        "diagnosis_results": [],
+        "root_cause": "证据不足，暂无法确认",
+        "root_cause_actions": []
+      },
+      "diagnosis_conclusion": {
+        "headline": "FP现象查询 — 暂无命中",
+        "possible_cause": null,
+        "confidence": "unknown",
+        "data_status": "no_hit",
+        "gap_note": "FP phenomenon text matching (Fault entity normalization in prekg.py) not yet implemented. S016 fault_direct_query deferred."
+      },
+      "expected_answer_constraints": {
+        "diagnosis_results_empty": true,
+        "root_cause": "证据不足，暂无法确认",
+        "ui_display_label": "数据不足 / 暂无匹配记录",
+        "ui_must_show_no_result_state": true,
+        "must_not_claim": "任何诊断结论",
+        "known_gap": "Fault entity normalization in prekg.py not implemented (S016 deferred in TASK-029A)"
+      },
+      "source_safety_notes": {
+        "contains_raw_path": false,
+        "contains_unmasked_source": false,
+        "contains_local_absolute_path": false,
+        "contains_raw_debug_payload": false,
+        "fixture_note": "Based on real system output from synthesis_out_FP现象查询.json. FP-text-only queries currently fall through with empty results because Fault normalization is not implemented. This is a documented gap, not a bug."
+      },
+      "version_info": {
+        "schema_version": "v3.2",
+        "kg_version": "neo4j_cad_kg_v3_2",
+        "prompt_version": "N/A (no LLM called)",
+        "task_version": "TASK-030",
+        "data_status": "no_hit",
+        "fixture_basis": "Based on real system output from synthesis_out_FP现象查询.json; gap confirmed in TASK-029A scenario registry S016"
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "route_b_query_bank_v1",
+  "version_info": {
+    "version": "1.0.0",
+    "generated_date": "2026-05-20",
+    "route_family": "route_b_document",
+    "route": "document_evidence_retrieval",
+    "purpose": "Daily Route B CLI smoke query bank derived only from serving-safe fixtures.",
+    "consumer": "TASK-031_route_bc_query_bank_cli_smoke_loop",
+    "source_fixtures": [
+      "data/eval/route_b/route_b_serving_safe_fixtures_v1.json"
+    ],
+    "source_status": "serving_safe_fixture_derived"
+  },
+  "source_safety_notes": {
+    "allowed_fixture_sources": [
+      "data/eval/route_b/route_b_serving_safe_fixtures_v1.json"
+    ],
+    "allowed_runtime_sources": [
+      "data/serving_unstructured_vlm",
+      "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json"
+    ],
+    "blocked_sources": [
+      "data/raw",
+      "data/processed/unstructured_vlm",
+      "raw VLM response_text",
+      "review-only structured aggregates"
+    ],
+    "notes": [
+      "Each query references a serving-safe fixture ID and uses only fixture-safe query text or a fixture-derived safe variant.",
+      "Route B output must remain document_evidence with evidence_only status.",
+      "This bank does not define or execute a new retrieval path."
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "RB-QB-001",
+      "scenario": "normal_hit",
+      "route": "b",
+      "fixture": "route_b",
+      "fixture_id": "RB-SAFE-001",
+      "query_text": "TCP IPv4 IP address settings",
+      "available_sources": [
+        "data/serving_unstructured_vlm"
+      ],
+      "expected": {
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "query_id": "RB-QB-002",
+      "scenario": "no_hit",
+      "route": "b",
+      "fixture": "route_b",
+      "fixture_id": "RB-SAFE-002",
+      "query_text": "quantum refrigerator banana protocol",
+      "available_sources": [
+        "data/serving_unstructured_vlm"
+      ],
+      "expected": {
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "no_hit": true,
+        "diagnosis_results": [],
+        "insufficient_evidence": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "fabricate_document_anchor"
+        ]
+      }
+    },
+    {
+      "query_id": "RB-QB-003",
+      "scenario": "graphrag_evidence_only",
+      "route": "b",
+      "fixture": "route_b",
+      "fixture_id": "RB-SAFE-003",
+      "query_text": "iPhone TechOps HIVE Error Type Sub-type relation One to Many",
+      "available_sources": [
+        "data/serving_unstructured_vlm",
+        "artifacts/route_b_graphrag_v1/route_b_graphrag_v1.json"
+      ],
+      "expected": {
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "graph_projection": "route_b_document_evidence_only",
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "schema_fact_promotion"
+        ]
+      }
+    },
+    {
+      "query_id": "RB-QB-004",
+      "scenario": "partial_insufficient_evidence",
+      "route": "b",
+      "fixture": "route_b",
+      "fixture_id": "RB-SAFE-002",
+      "query_text": "TCP IPv4 setting detail without an approved serving-safe anchor",
+      "available_sources": [
+        "data/serving_unstructured_vlm"
+      ],
+      "expected": {
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "no_hit": true,
+        "insufficient_evidence": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "fabricate_document_anchor"
+        ]
+      },
+      "derivation_note": "Safe query variant derived from RB-SAFE-001 text and RB-SAFE-002 no-hit contract."
+    },
+    {
+      "query_id": "RB-QB-005",
+      "scenario": "cli_manual_smoke",
+      "route": "b",
+      "fixture": "route_b",
+      "fixture_id": "RB-SAFE-001",
+      "query_text": "manual smoke: TCP IPv4 IP address settings",
+      "available_sources": [
+        "data/serving_unstructured_vlm"
+      ],
+      "expected": {
+        "answer_type": "document_evidence",
+        "result_type": "document_evidence",
+        "status": "evidence_only",
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      },
+      "derivation_note": "Manual smoke wording derived from RB-SAFE-001 safe query text."
+    }
+  ]
+}

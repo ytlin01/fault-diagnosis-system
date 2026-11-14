@@ -1,0 +1,61 @@
+﻿{
+  "schema_version": "route_a_plumbing_smoke_v0",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "failures": [],
+  "results": [
+    {
+      "case_id": "guard_blocks_forced_route_a_without_allowed_source",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "items": 0,
+        "used_sources": [],
+        "warnings": [
+          "Route A is guarded: no reviewed serving-ready structured source was allowed."
+        ]
+      }
+    },
+    {
+      "case_id": "reviewed_source_reaches_route_a_executor",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "route_family": "route_a_structured",
+        "route": "reviewed_diagnostic_chain",
+        "status": "reviewed",
+        "requires_review": false,
+        "diagnosis_results": 0,
+        "used_sources_type": "list",
+        "warnings": [
+          "Route A diagnostic: error_code='M07LOM1-01-03' not found in graph."
+        ]
+      }
+    },
+    {
+      "case_id": "catalog_fallback_does_not_enter_route_a",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "route_family": "route_c_case_governance",
+        "route": "structured_catalog",
+        "status": "candidate",
+        "requires_review": false
+      }
+    },
+    {
+      "case_id": "review_candidate_does_not_enter_route_a",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "route_family": "route_c_case_governance",
+        "route": "fp_review_governance",
+        "status": "candidate",
+        "requires_review": true
+      }
+    }
+  ]
+}

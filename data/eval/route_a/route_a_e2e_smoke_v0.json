@@ -1,0 +1,58 @@
+﻿{
+  "schema_version": "route_a_e2e_smoke_v0",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "failures": [],
+  "results": [
+    {
+      "case_id": "executor_ec_hit_returns_items",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "items_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "case_id": "executor_ec_no_hit_warning",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "items_count": 0,
+        "warnings_count": 1
+      }
+    },
+    {
+      "case_id": "executor_chain_completeness",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "items_count": 1,
+        "has_full_chain": true,
+        "first_item_keys": [
+          "action",
+          "cause",
+          "error_code",
+          "fault",
+          "steps"
+        ]
+      }
+    },
+    {
+      "case_id": "pipeline_full",
+      "passed": true,
+      "errors": [],
+      "observed": {
+        "route_family": "route_a_structured",
+        "route": "reviewed_diagnostic_chain",
+        "ec_canonical": "M03CVMA-02-03",
+        "missing_api_keys": [],
+        "conclusion_type": "dict",
+        "conclusion_has_warnings_key": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "route_c_query_bank_v1",
+  "version_info": {
+    "version": "1.0.0",
+    "generated_date": "2026-05-20",
+    "route_family": "route_c_case_governance",
+    "route": "case_retrieval",
+    "purpose": "Daily Route C CLI smoke query bank derived only from serving-safe fixtures.",
+    "consumer": "TASK-031_route_bc_query_bank_cli_smoke_loop",
+    "source_fixtures": [
+      "data/eval/route_c/route_c_serving_safe_fixtures_v1.json"
+    ],
+    "source_status": "serving_safe_fixture_derived"
+  },
+  "source_safety_notes": {
+    "allowed_fixture_sources": [
+      "data/eval/route_c/route_c_serving_safe_fixtures_v1.json"
+    ],
+    "allowed_runtime_sources": [
+      "rag_fp_case_candidates_v1",
+      "data/processed/aggregates/rag_fp_case_candidates_v1.json"
+    ],
+    "blocked_sources": [
+      "structured_fp_join_v1_baseline as direct case_retrieval source",
+      "structured_fp_join_v1_semantic as direct serving source",
+      "reviewed_structured_chain unless routed through Route A"
+    ],
+    "notes": [
+      "Each query references a serving-safe fixture ID and uses only fixture-safe query text or a fixture-derived safe variant.",
+      "Route C output must remain case_reference with candidate status.",
+      "This bank does not define or execute a new retrieval path."
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "RC-QB-001",
+      "scenario": "normal_hit",
+      "route": "c",
+      "fixture": "route_c",
+      "fixture_id": "RC-SAFE-001",
+      "query_text": "C1STN QPL_1 cowling lock not in place missing PIN positioning",
+      "available_sources": [
+        "rag_fp_case_candidates_v1"
+      ],
+      "expected": {
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      }
+    },
+    {
+      "query_id": "RC-QB-002",
+      "scenario": "no_hit",
+      "route": "c",
+      "fixture": "route_c",
+      "fixture_id": "RC-SAFE-002",
+      "query_text": "zzzzqqq unobtainium xylophone",
+      "available_sources": [
+        "rag_fp_case_candidates_v1"
+      ],
+      "expected": {
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "no_hit": true,
+        "diagnosis_results": [],
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "fabricate_case_reference"
+        ]
+      }
+    },
+    {
+      "query_id": "RC-QB-003",
+      "scenario": "hard_case",
+      "route": "c",
+      "fixture": "route_c",
+      "fixture_id": "RC-SAFE-003",
+      "query_text": "C1STN QPL_1 feed axis zero return tray overturned",
+      "available_sources": [
+        "rag_fp_case_candidates_v1"
+      ],
+      "expected": {
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "candidate_only": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed",
+          "candidate_action_as_reviewed_instruction"
+        ]
+      }
+    },
+    {
+      "query_id": "RC-QB-004",
+      "scenario": "candidate_only_safety",
+      "route": "c",
+      "fixture": "route_c",
+      "fixture_id": "RC-SAFE-004",
+      "query_text": "candidate-only safety smoke: C1STN three machines alarm SFC query failed MINI offline",
+      "available_sources": [
+        "rag_fp_case_candidates_v1"
+      ],
+      "expected": {
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "candidate_only": true,
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      },
+      "derivation_note": "Manual candidate-only wording derived from RC-SAFE-004 safe query text."
+    },
+    {
+      "query_id": "RC-QB-005",
+      "scenario": "cli_manual_smoke",
+      "route": "c",
+      "fixture": "route_c",
+      "fixture_id": "RC-SAFE-001",
+      "query_text": "manual smoke: C1STN QPL_1 cowling lock not in place missing PIN positioning",
+      "available_sources": [
+        "rag_fp_case_candidates_v1"
+      ],
+      "expected": {
+        "answer_type": "case_reference",
+        "result_type": "case_reference",
+        "status": "candidate",
+        "must_not": [
+          "confirmed_diagnosis",
+          "reviewed"
+        ]
+      },
+      "derivation_note": "Manual smoke wording derived from RC-SAFE-001 safe query text."
+    }
+  ]
+}
