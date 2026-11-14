@@ -13,6 +13,7 @@ Start with **R1-TASK01**. C1STN Route A only. All tasks are planned; notes own l
 | [R1-TASK07](R1-TASK07_schema42_query_adapter/brief.md) | Implement safe code and governed-description queries. | R1-TASK01 for design; R1-TASK06 for graph validation |
 | [R1-TASK08](R1-TASK08_independent_data_rc/brief.md) | Independently evaluate the frozen release candidate. | R1-TASK03,R1-TASK04,R1-TASK05,R1-TASK06,R1-TASK07 |
 | [R1-TASK09](R1-TASK09_system_release_handoff/brief.md) | Prepare Data RC handoff and system-release acceptance checklist. | R1-TASK08 |
+| [R1-TASK10](R1-TASK10_data_recovery_governance_reinit/brief.md) | Restore lost `data/` payload and governance records from the original execution machine. | None |
 
 ## Reset record
 
