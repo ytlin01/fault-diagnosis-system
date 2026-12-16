@@ -100,6 +100,32 @@ No `data/` files read, written, or modified yet.
 - Remaining unverified: kgv1 dump content review (load into `kgv1` database,
   node/rel count check) still pending; `reference_work/` not yet restored.
 
+## kgv1 content check 2026-12-16
+
+- User granted read permission scoped to `data/processed/kg/` (dump file) and
+  the loaded local database. Dump sha256 re-verified:
+  CDB887CB8C2CBB40F0701670E383A094D24EC6BFBB9DF47970EA9D71F465B27E
+  (unchanged from 2026-11-14).
+- Loaded into Neo4j Desktop 2026.04.0 dbms-91039c71 as database `kgv1` via
+  `neo4j-admin database load` (staged copy in `%TEMP%\kgv1_load`; original
+  dump untouched). `neo4j-admin` PowerShell wrapper failed on this host
+  (duplicate environment-variable keys); invoked the admin tool directly
+  through Java with the same classpath and arguments.
+- Observed: 3,814 nodes, 16,293 relationships, 9 labels, 9 relationship types.
+  Labels: Action, ActionStep, Cause, Component, ErrorCode, Fault, Module,
+  Station, SubComponent. Relationship types: HAS_CAUSE, HAS_COMPONENT,
+  HAS_CONNECTION, HAS_MODULE, HAS_STEP, HAS_SUBCOMPONENT, INDICATES,
+  RESOLVED_BY, TRIGGERS.
+- Cross-check: identical to the statistics Neo4j Desktop records for the
+  dbms default `neo4j` database (3,814 / 16,293 / 9 / 9), so the dump is a
+  consistent copy of the old KG.
+- Ontology note: kgv1 is the v1 `Fault -> Cause -> Action` diagnostic graph.
+  It carries none of the Schema 4.2 constructs (no MappingRecord, Phenomenon,
+  ReplacementPart, SCOPED_TO, HAS_ACTION). This is the expected old-KG
+  baseline for the old-KG/new-KG comparison, not a contract violation.
+- kgv1 content check: complete. Remaining before `validated`: independent
+  quality review; `reference_work/` not yet restored.
+
 ## risks
 
 - Recovery depends entirely on the other machine still holding the payload and
