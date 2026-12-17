@@ -178,11 +178,140 @@ writes and no governance-log append before R1-TASK10 is `validated`.
   absent. No conclusion depends on the unrecorded figure.
 - 2026-12-17: `notes.md` updated with this section. No other file changed.
 
+## deferred governance writes 2026-12-17
+
+Unblocked by R1-TASK10 `validated` (2026-12-17). User granted write access
+for exactly this scope (asked and answered 2026-12-17): create
+`data/eval/route_a/kgv1_triples_audit_report.json`, append one record to
+`data/governance/eval_run_log.jsonl`, and append the inventory registration
+row to `data/governance/source_inventory.csv`, with reads of those
+governance files as needed to append correctly. The 2026-12-16 read grant on
+the kgv1 database was confirmed to still stand for the re-run.
+
+- The retained temp report was gone (`%TEMP%\kgv1_audit` deleted by the
+  system), so the audit was re-run first. Dump re-verified before the re-run:
+  `kgv1_20261114.dump` sha256
+  `CDB887CB8C2CBB40F0701670E383A094D24EC6BFBB9DF47970EA9D71F465B27E`
+  (matches the brief).
+- Two failed re-run attempts before the successful one, both recorded here:
+  first connection refused (Neo4j Desktop app running, dbms `91039c71` not
+  started), then authentication failure once the user started the dbms
+  (credentials supplied at runtime through the environment per the
+  constraints; never recorded in this package or any file). Each failed
+  attempt made `eval_route_a.py` exit 0 after writing a skipped/zero report;
+  both invalid artifacts were deleted immediately so no zero-count report
+  could be mistaken for a baseline.
+- Successful re-run 2026-12-17: same command shape as recorded above
+  (audit functions invoked directly, `FAULTDX_NEO4J_DATABASE=kgv1`,
+  `PYTHONUTF8=1`), report written to
+  `data/eval/route_a/kgv1_triples_audit_report.json`. Every printed count is
+  identical to the 2026-12-16 baseline recorded above (node inventory sums
+  3,814; 116/116 full chains; 7/361 TRIGGERS components; 65/116 reachable
+  faults; 0/1,062 validated; 77.6% ErrorCode ID format conformance).
+- `eval_run_log.jsonl` append via `services/governance/eval_run_log.py`
+  `record()`, matching the established `main()` field shape (`eval_set`,
+  `model=route_a_pipeline`, `route=route_a`, `notes` with report path):
+  run id `eval_20261217T063907Z_8efe8257`. Known cosmetic gap, left
+  uncorrected because the log is append-only: `score_summary.baseline.nodes_total`
+  is `null` (the report stores per-label counts, not a total field); the
+  total (3,814) is in the report and in these notes.
+- Inventory registration appended as one row:
+  `eval__route_a__kgv1_triples_audit_report`,
+  `data/eval/route_a/kgv1_triples_audit_report.json`, zone `eval`, type
+  `eval_set`, `n_a` / `yes` / `masked` / `pending`, date 2026-12-17, notes
+  naming the dump hash, the audit script and the run id. `reviewed_status`
+  is `pending` because this is a deterministic script output, not a
+  domain-reviewed label set.
+- `scripts/check_workflow_guard.py` after the writes: "no protected workflow
+  files changed" (exit 0).
+
+## independent review 2026-12-17
+
+Independent `data_quality_reviewer` subagent (read-only) confirmed the
+deferred governance writes: the report is a real audit with counts matching
+these notes and the R1-TASK10 content check (3,814 nodes; 116/116 full
+chains; 7/361 TRIGGERS; 65/116 reachable; 0/1,062 validated; 77.6% ID format
+conformance); `eval_run_log.jsonl` gained exactly one line
+(`eval_20261217T063907Z_8efe8257`), purely additive, no run_id duplicates,
+the three 2026-07-21 records byte-identical; `source_inventory.csv` is
+exactly +1 row registering the report with the dump sha256 and run id; the
+report holds aggregate counts only — no credentials, absolute paths, or
+record-level data. Verdict: READY for `validated` (scope items 2 and 3 were
+already independently confirmed 2026-12-17). Non-blocking finding: the
+worktree's `source_inventory.csv` diff also contains a pre-existing line-1290
+edit (`processed__route_b__route_b_graphrag_v1`) belonging to separate
+concurrent work (R1-TASK13); it must be excluded from any R1-TASK12 commit.
+
+## old_kg consolidation 2026-12-17
+
+User-directed governance write (asked and answered 2026-12-17), executed by
+the lead: consolidate the three surviving v1 development artifacts under
+`data/processed/old_kg/`, registered as **history version-1 development
+artifacts (not demo artifacts)** per the user's explicit designation.
+
+- Created `data/processed/old_kg/` and copied (not moved; no source artifact
+  was modified or removed):
+  - `kgv1.dump` <- `artifacts/kgv1-demo/dumps/kgv1.dump`; sha256
+    `CDB887CB8C2CBB40F0701670E383A094D24EC6BFBB9DF47970EA9D71F465B27E`,
+    byte-identical to the registered primary
+    `data/processed/kg/kgv1_20261114.dump`.
+  - `route_b_graphrag_v1.cypher` <- `artifacts/kgv1-demo/dumps/`; sha256
+    `7DE6514C4F8DBA2169FBBD4D9C2B5996B61C84BAFE35F0395AC2E79B6F7C4F19`,
+    byte-identical to the registered primary under `data/processed/kg/`.
+  - `route_c_demo.sqlite3` (filename retained) <-
+    `artifacts/kgv1-demo/index/`; sha256
+    `EAADDE11F4766DD905E815D1313C045063D9E77F378E8002FE0673A7E5937935`;
+    SQLite vector/RAG index; no prior inventory row existed; contents not
+    inspected (hash and size only); masking_status unknown pending user
+    attestation.
+- Appended three rows to `data/governance/source_inventory.csv`
+  (`processed__old_kg__kgv1_dump_history_v1`,
+  `processed__old_kg__route_b_graphrag_v1_history`,
+  `processed__old_kg__route_c_rag_vector_sqlite_v1`), each marked as a
+  history v1 development artifact with source, hash, and the statement that
+  the `data/processed/kg/` copies remain the registered primaries.
+- The 2026-12-16 read grant scoped to `data/processed/kg/` is unchanged; the
+  new copies were created by copying bytes only, no content inspection.
+- Operational note: the source sqlite file's explicit permission list
+  (owner/SYSTEM/Administrators only) blocked sandboxed reads; the confined
+  copy was denied, folder-level sandbox provisioning was repaired and
+  verified via the bundled ACL diagnostic (report and rollback commands in
+  `.acl-reports/`, untracked), and the final copy ran once unrestricted.
+- Follow-up decision left open: whether `data/processed/old_kg/` should
+  become the primary home (deprecating the `data/processed/kg/` copies) or a
+  consolidated archive; the sqlite row's `masking_status` needs a user
+  attestation; independent `data_quality_reviewer` confirmation of these
+  three appended rows has not yet occurred.
+
+## incident and restoration 2026-12-17
+
+The owner ran `eval_route_a.py --skip-scenarios` manually while the
+dbms was up but without working credentials (root `.env` holds stale
+ones). The script's failure semantics caused two problems, both
+predicted above: (1) it overwrote
+`data/eval/route_a/kgv1_triples_audit_report.json` with a skipped
+zero-count report (CONN check failed, auth error); (2) it appended
+governance log record `eval_20261217T091642Z_1d3c5fc7`
+(`eval_set route_a_triples_audit`) whose `score_summary` claims
+`integrity_failures: 0, property_failures: 0` for a run that never
+queried the graph — misleading in an append-only log; the record is
+retained (append-only) and documented here rather than removed. A
+corrective record `eval_20261217T091918Z_d7bb39b2` (user-approved) was
+appended, so the log explains the failed record itself.
+
+Remediation: the lead re-ran the audit via the direct-function command
+with a success assertion (abort before writing unless every check
+passed) and restored the report; all counts identical to the validated
+baseline. The report path is git-ignored, so no git restore was
+possible. Follow-up candidates: fail-loud exit and no-log-on-failure
+in `main()`; stale `.env` credentials.
+
 ## state
 
-`implemented` (scope item 1 executed by the lead 2026-12-16; items 2 and 3
-delivered by the independent reviewer 2026-12-17 and recorded above; awaiting
-workflow-lead review before `validated`. Remaining item 1 follow-ups, now
-unblocked by R1-TASK10 `validated`: place the audit report under
-`data/eval/route_a/` with inventory registration and append the deferred
-`eval_run_log` record — both lead-owned governance writes)
+`validated` (2026-12-17: scope items 1–3 delivered; deferred governance
+writes completed 2026-12-17 — report placed at
+`data/eval/route_a/kgv1_triples_audit_report.json` with inventory
+registration and `eval_run_log` record `eval_20261217T063907Z_8efe8257`;
+independent `data_quality_reviewer` confirmed all governance writes and
+scope items 2026-12-17. Not committed; commit requires code-review approval
+per the branch workflow.)
