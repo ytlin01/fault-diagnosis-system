@@ -4,7 +4,10 @@
 
 - Owner: data_workflow_lead
 - Reviewer: data_quality_reviewer
-- Decision state: `planned`
+- Decision state: `validated` (2026-12-17; independent review
+  `NOT_READY` -> correction -> delta re-review `READY_WITH_EXCLUSIONS` ->
+  user decisions R3, E1, `serving/` zone -> E1 write -> independent re-check
+  `CONFIRMED`; exclusions E2, E3, E5, E7 carried; not reviewed, not released)
 - Source/candidate version: n/a (recovery task; no new source version)
 - Dependencies: data payload and `data/governance/*.jsonl` logs exist on the
   original execution machine (user-confirmed 2026-11-11)
@@ -79,7 +82,9 @@ indirect reads through scripts, tests, validators, or other tools.
 ## Write set
 
 - `docs/tasks/R1-TASK10_data_recovery_governance_reinit/*` (this package)
-- `data/` (restored payload; untracked by git per `.gitignore`)
+- `data/` (restored payload; the payload is untracked by git per
+  `.gitignore`, but `data/governance/` records and 11 eval fixtures were
+  committed in `9253cb2` and are under the user's data-security review)
 - `data/governance/source_inventory.csv` (rebuild only, after review)
 - `data/governance/*.jsonl` (verbatim carry-over only; append-only)
 
@@ -95,12 +100,16 @@ indirect reads through scripts, tests, validators, or other tools.
 
 ## Deliverables
 
-- [ ] documented transfer and restore procedure
-- [ ] restored `data/` payload with verified zone layout
-- [ ] governance JSONL logs carried over verbatim
+- [ ] documented transfer and restore procedure (transfer recorded in
+      `notes.md`; a written procedure for transfer from the original machine
+      is not separately documented)
+- [x] restored `data/` payload with verified zone layout (zones and per-zone
+      counts recorded 2026-12-16; `serving/` absent, decision pending)
+- [x] governance JSONL logs carried over verbatim (hash comparison recorded
+      2026-12-16)
 - [ ] rebuilt and user-reviewed `source_inventory.csv`
-- [ ] validation commands and observed results
-- [ ] `notes.md` updated
+- [x] validation commands and observed results
+- [x] `notes.md` updated
 
 ## Acceptance
 
