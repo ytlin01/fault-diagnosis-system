@@ -1,0 +1,32 @@
+[project]
+name = "kgv1-demo"
+version = "0.1.0"
+description = "Local Text2Cypher / RAG / GraphRAG demo on Neo4j + Ollama (qwen3:8b, bge-m3)"
+requires-python = ">=3.12"
+dependencies = [
+    "neo4j>=5.28",
+    "ollama>=0.5",
+    "streamlit>=1.40",
+    "pyvis>=0.3.2",
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "networkx>=3.4",
+    "python-dotenv>=1.0",
+    "pypdf>=7.4.0",
+    "python-docx>=1.2.0",
+    "openpyxl>=3.1.5",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kgv1demo"]

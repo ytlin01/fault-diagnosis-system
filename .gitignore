@@ -1,0 +1,17 @@
+﻿# Local-only files: never commit the copied KG dump, caches, indexes or secrets
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+# built indexes and GraphRAG/Route C derivates stay local; only the UI screenshots are tracked
+index/*
+!index/demo-*.jpg
+neo4j/
+dumps/
+.env
+*.log
+notebooks/
+# corpus/ is where approved (masked) documents are dropped for the optional
+# document mode; keep only the placeholder so the folder exists after a clone.
+corpus/*
+!corpus/PUT_FILES_HERE.txt
