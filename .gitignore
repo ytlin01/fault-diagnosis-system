@@ -79,6 +79,16 @@ docs/reports/generated/
 docs/external/
 artifacts/
 
+# kgv1 demo (demo/kgv1-demo): only code, docs and packaging are tracked. The
+# demo's own .gitignore lists its local-only parts; these entries are defense
+# in depth so secrets, caches and the copied KG artifacts can never be staged
+# by accident.
+demo/kgv1-demo/.env
+demo/kgv1-demo/.venv/
+demo/kgv1-demo/.uv-cache/
+demo/kgv1-demo/dumps/
+demo/kgv1-demo/index/
+
 # Local tooling caches
 .cache/
 .tmp/

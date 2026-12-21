@@ -1,0 +1,5 @@
+把 RAG 要检索的历史文件放到这个目录（支持 txt / md / json / csv / xlsx / pdf / docx）。
+
+放好后运行：
+    uv run python -m kgv1demo.build_index
+或在演示界面（app.py）的 RAG 页点击“重建 RAG 索引”。

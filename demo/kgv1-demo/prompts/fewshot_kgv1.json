@@ -1,0 +1,22 @@
+[
+  {
+    "q": "工位 C1STN 下面有哪些模块？",
+    "cypher": "MATCH (s:Station {station_id: 'C1STN'})-[:HAS_MODULE]->(m:Module)\nRETURN m.name AS `模块名称`, m.module_type AS `模块类型`\nLIMIT 25"
+  },
+  {
+    "q": "错误码 M03CVMA-02-03 表示什么故障？",
+    "cypher": "MATCH (e:ErrorCode {code_id: 'M03CVMA-02-03'})-[:INDICATES]->(f:Fault)\nRETURN e.description AS `错误码描述`, f.name AS `故障名称`, f.severity AS `严重程度`\nLIMIT 25"
+  },
+  {
+    "q": "流道流出超时这个故障可能的原因和对应的解决方法是什么？",
+    "cypher": "MATCH (f:Fault)-[:HAS_CAUSE]->(c:Cause)-[:RESOLVED_BY]->(a:Action)\nWHERE f.name CONTAINS '流道流出超时'\nRETURN DISTINCT f.name AS `故障`, c.description AS `可能原因`, a.action_name AS `解决方法`, f, c, a\nLIMIT 25"
+  },
+  {
+    "q": "触发故障最多的前 5 个组件是哪些？",
+    "cypher": "MATCH (c:Component)-[:TRIGGERS]->(f:Fault)\nRETURN c.name AS `组件名称`, count(f) AS `触发故障数`\nORDER BY `触发故障数` DESC\nLIMIT 5"
+  },
+  {
+    "q": "解决方法“拧松限位螺丝，调整限位位置”的具体操作步骤是什么？",
+    "cypher": "MATCH (a:Action)-[:HAS_STEP]->(s:ActionStep)\nWHERE a.action_name CONTAINS '拧松限位螺丝'\nRETURN s.order AS `步骤序号`, s.instruction AS `操作说明`, s.expected_result AS `预期结果`\nORDER BY s.order\nLIMIT 25"
+  }
+]
